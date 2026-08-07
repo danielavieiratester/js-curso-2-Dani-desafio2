@@ -121,10 +121,11 @@
 
                 <button
                     type="button"
+                    id="botao_media"
                     class="operacao__botao"
                     onclick="calcularMedia()"
                 >
-                    Calcular
+                    Inserir
                 </button>
 
                 <div class="operacao__resultado">
@@ -137,30 +138,31 @@
 
             <!-- Seção 3 -->
             <section class="operacao">
-                <h2 class="operacao__titulo">Título da operação 3</h2>
+                <h2 class="operacao__titulo">Calcula o maior</h2>
 
                 <label for="valor-3" class="operacao__label">
-                    Digite um ou mais dígitos:
+                    Digite o(s) número(s), um de cada vez, e clique em Calcular:
                 </label>
 
                 <input
                     type="number"
-                    id="valor-3"
+                    id="input_maior"
                     class="operacao__input"
                     placeholder="Digite um número"
                 >
 
                 <button
                     type="button"
+                    id="botao_maior"
                     class="operacao__botao"
-                    onclick="calcularOperacao3()"
+                    onclick="calcularMaior()"
                 >
-                    Calcular
+                    Inserir
                 </button>
 
                 <div class="operacao__resultado">
                     <span class="resultado__titulo">Resultado:</span>
-                    <span id="resultado-3" class="resultado__valor">
+                    <span id="resultado_maior" class="resultado__valor">
                         Aguardando cálculo
                     </span>
                 </div>
@@ -168,15 +170,15 @@
 
             <!-- Seção 4 -->
             <section class="operacao">
-                <h2 class="operacao__titulo">Título da operação 4</h2>
+                <h2 class="operacao__titulo">Calcula o quadrado</h2>
 
                 <label for="valor-4" class="operacao__label">
-                    Digite um ou mais dígitos:
+                    Digite um número:
                 </label>
 
                 <input
                     type="number"
-                    id="valor-4"
+                    id="input_quadrado"
                     class="operacao__input"
                     placeholder="Digite um número"
                 >
@@ -184,14 +186,14 @@
                 <button
                     type="button"
                     class="operacao__botao"
-                    onclick="calcularOperacao4()"
+                    onclick="calcularQuadrado()"
                 >
                     Calcular
                 </button>
 
                 <div class="operacao__resultado">
                     <span class="resultado__titulo">Resultado:</span>
-                    <span id="resultado-4" class="resultado__valor">
+                    <span id="resultado_quadrado" class="resultado__valor">
                         Aguardando cálculo
                     </span>
                 </div>

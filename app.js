@@ -74,7 +74,17 @@ function calcularMedia() {
         input.value = "";
         resultado_media.textContent =
             "Valores digitados: " + valores.join(" + ");
+   
+        // Verifica se já foram inseridos dois números.
+        if (valores.length == 2) {
 
+            // Localiza o botão.
+            const botao = document.getElementById("botao_media");
+
+            // Altera o texto do botão para Calcular.
+            botao.textContent = "Calcular";
+        }
+        
         return;
     }
 
@@ -100,31 +110,131 @@ function calcularMedia() {
 
     // Volta o placeholder para o primeiro número
     input.placeholder = "Digite o 1º número";
+    
+    // Altera o texto do botão para Inserir.
+    botao_media.textContent = "Inserir";
 }
 
+// Já foi declarado na linha 46
+// Cria um array vazio para armazenar os dois números digitados.
+//let valores = [];
 
+// Declara a função que será executada ao clicar no botão.
+function calcularMaior() {
 
+    // Localiza o elemento <input> pelo id e guarda o elemento na variável input.
+    const input = document.getElementById("input_maior");
 
-function exibeMaior() {
-    const valor = Number(document.getElementById("valor-1").value);
-    const resultado = document.getElementById("resultado-1");
+    // Localiza o elemento onde será exibido o resultado.
+    const resultado = document.getElementById("resultado_maior");
 
-    if (document.getElementById("valor-1").value === "") {
+    // Verifica se o campo input está vazio.
+    if (input.value === "") {
+
+        // Exibe uma mensagem pedindo que o usuário digite um número.
         resultado.textContent = "Digite um número.";
+
+        // Encerra a execução da função.
         return;
     }
 
-    resultado.textContent = valor;
+    // Converte o valor digitado no input de texto para número.
+    const valor = Number(input.value);
+
+    // Adiciona o número digitado ao array valores.
+    valores.push(valor);
+
+    // Limpa o campo input depois de armazenar o número.
+    input.value = "";
+
+    // Verifica se ainda não foram digitados os dois números.
+    if (valores.length < 2) {
+
+        // Altera o placeholder para solicitar o segundo número.
+        input.placeholder =
+            "Digite o " + (valores.length + 1) + "º número";
+
+        // Mostra o número que já foi digitado.
+        resultado.textContent =
+            "Valor digitado: " + valores.join(" e ");
+
+        // Localiza o botão.
+        const botao = document.getElementById("botao_maior");
+
+        // Altera o texto do botão para Calcular.
+        botao.textContent = "Calcular";
+
+        // Encerra a função e espera o usuário clicar novamente.
+        return;
+    }
+
+    // Declara a variável que armazenará o maior número.
+    let maior;
+
+    // Compara o primeiro número do array com o segundo.
+    if (valores[0] > valores[1]) {
+
+        // Se o primeiro for maior, guarda o primeiro em maior.
+        maior = valores[0];
+
+    } else {
+
+        // Caso contrário, guarda o segundo em maior.
+        maior = valores[1];
+    }
+
+    // Exibe os dois números digitados e informa qual é o maior.
+    resultado.textContent =
+        "O maior valor entre " +
+        valores.join(" e ") +
+        " é " +
+        maior +
+        ".";
+
+    // Esvazia o array para permitir um novo cálculo.
+    valores = [];
+
+    // Volta o placeholder para solicitar o primeiro número.
+    input.placeholder = "Digite o 1º número";
+
+    // Altera o texto do botão para Inserir.
+    botao_maior.textContent = "Inserir";
+
 }
 
+
+// Declara a função responsável por calcular o quadrado de um número.
 function calcularQuadrado() {
-    const valor = Number(document.getElementById("valor-1").value);
-    const resultado = document.getElementById("resultado-1");
 
-    if (document.getElementById("valor-1").value === "") {
+    // Localiza o elemento input pelo seu ID e armazena o elemento na variável input.
+    const input = document.getElementById("input_quadrado");
+
+    // Localiza o elemento onde o resultado será exibido.
+    const resultado = document.getElementById("resultado_quadrado");
+
+    // Verifica se o usuário deixou o campo vazio.
+    if (input.value === "") {
+
+        // Exibe uma mensagem solicitando que o usuário digite um número.
         resultado.textContent = "Digite um número.";
+
+        // Encerra a execução da função.
         return;
     }
 
-    resultado.textContent = valor;
+    // Converte o valor digitado no input de texto para número.
+    const valor = Number(input.value);
+
+    // Multiplica o número por ele mesmo e armazena o resultado.
+    const quadrado = valor * valor;
+
+    // Exibe o número digitado e o seu quadrado.
+    resultado.textContent =
+        "O quadrado de " + valor + " é " + quadrado + ".";
+
+    // Limpa o campo input depois do cálculo.
+    input.value = "";
+
+    // Volta o placeholder para solicitar um número.
+    input.placeholder = "Digite um número";
 }
