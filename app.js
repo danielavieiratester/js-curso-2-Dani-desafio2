@@ -1,13 +1,8 @@
-
-
-
-
-
-/*Criar uma função que recebe três números como parâmetros e retorna a média deles.
+/*
 
 Criar uma função que recebe dois números como parâmetros e retorna o maior deles.
 
-Criar uma função que recebe um número como parâmetro e retorna o resultado da multiplicação desse número por ele mesmo*/
+Criar uma função que recebe um número como parâmetro e retorna o resultado da multiplicação desse número por ele mesmo
 
 //Criar uma função que exibe "Olá, mundo!" no console.
 console.log("Olá, mundo!");
@@ -15,6 +10,7 @@ console.log("Olá, mundo!");
 //Criar uma função que recebe um nome como parâmetro e exibe "Olá, [nome]!" no console.
 let nome = prompt("Como você se chama?");
 console.log("Olá, "+nome+"!");
+*/
 
 //Criar uma função que recebe um número como parâmetro e retorna o dobro desse número.
 
@@ -46,22 +42,68 @@ function calcularDobro() {
 
 }
 
-function calcularMédia() {
+// Criar uma função que recebe três números como parâmetros e retorna a média deles.
+let valores = [];
 
-    while (cont<3){
-    const valor = Number(document.getElementById("valor-1").value);
-    let total = total + valor
-    }
+function calcularMedia() {
 
-    const resultado = document.getElementById("resultado-1");
+    // Pega o valor digitado
+    const input = document.getElementById("input_media");
+    const valor = Number(input.value);
 
-    if (document.getElementById("valor-1").value === "") {
+    // Pega o campo onde será exibido o resultado
+    const resultado = document.getElementById("resultado_media");
+
+    // Verifica se o usuário digitou alguma coisa
+    if (input.value === "") {
         resultado.textContent = "Digite um número.";
         return;
     }
 
-    resultado.textContent = valor;
+    // Adiciona o número ao array
+    valores.push(valor);
+
+    // Limpa o input
+    input.value = "";
+
+    // Verifica quantos números já foram digitados
+    if (valores.length < 3) {
+
+        input.placeholder =
+            "Digite o " + (valores.length + 1) + "º número";
+        input.value = "";
+        resultado_media.textContent =
+            "Valores digitados: " + valores.join(" + ");
+
+        return;
+    }
+
+    // Soma os três números
+    const total =
+        valores[0] +
+        valores[1] +
+        valores[2];
+
+    // Calcula a média
+    const media = total / 3;
+
+    // Exibe os valores e a média
+    resultado_media.textContent =
+        "Os valores " +
+        valores.join(" + ") +
+        " têm média " +
+        media.toFixed(1) +
+        ".";
+
+    // Limpa o array para permitir um novo cálculo
+    valores = [];
+
+    // Volta o placeholder para o primeiro número
+    input.placeholder = "Digite o 1º número";
 }
+
+
+
 
 function exibeMaior() {
     const valor = Number(document.getElementById("valor-1").value);

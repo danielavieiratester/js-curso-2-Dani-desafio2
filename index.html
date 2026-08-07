@@ -68,7 +68,7 @@
                 <span class="container__texto-azul">operações</span>
             </h1>
 
-            <p>Digite um valor e clique em Calcular.</p>
+            <p>Digite o(s) número(s) e clique em Calcular.</p>
         </header>
 
         <div class="container__secoes">
@@ -106,15 +106,15 @@
 
             <!-- Seção 2 -->
             <section class="operacao">
-                <h2 class="operacao__titulo">Título da operação 2</h2>
+                <h2 class="operacao__titulo">Calcula a média</h2>
 
-                <label for="valor-2" class="operacao__label">
-                    Digite um ou mais dígitos:
+                <label for="input_media" class="operacao__label">
+                    Digite os três números, um de cada vez, e clique em Calcular:
                 </label>
 
                 <input
                     type="number"
-                    id="valor-2"
+                    id="input_media"
                     class="operacao__input"
                     placeholder="Digite um número"
                 >
@@ -122,14 +122,14 @@
                 <button
                     type="button"
                     class="operacao__botao"
-                    onclick="calcularOperacao2()"
+                    onclick="calcularMedia()"
                 >
                     Calcular
                 </button>
 
                 <div class="operacao__resultado">
                     <span class="resultado__titulo">Resultado:</span>
-                    <span id="resultado-2" class="resultado__valor">
+                    <span id="resultado_media" class="resultado__media">
                         Aguardando cálculo
                     </span>
                 </div>
